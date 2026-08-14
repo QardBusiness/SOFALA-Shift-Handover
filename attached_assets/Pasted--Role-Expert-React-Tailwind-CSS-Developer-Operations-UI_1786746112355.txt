@@ -1,0 +1,26 @@
+**Role:** Expert React, Tailwind CSS Developer & Operations UI Specialist
+**Task:** Build a Mobile/Tablet Shift Handover Dashboard SPA. This is a frontend-only portfolio module for managers to read critical alerts from the previous shift and record their own shift-closing notes via natural language/voice command.
+
+**Technical Stack:** Next.js (App Router compatible), React, Tailwind CSS, lucide-react.
+
+**Requirements & UI/UX:**
+1. **Aesthetic & Layout:** Clean, high-contrast operational dashboard optimized for tablets and mobile devices. Use a warning/alert aesthetic (amber/yellow or soft red accents, with warning icons) specifically for the critical notes section so it absolutely cannot be ignored by the incoming team.
+2. **Previous Shift Panel (GET):** On component load, fetch `http://localhost:5000/api/handover/status`. Display a prominent "Resumo do Turno Anterior" (Previous Shift Summary) card showing:
+   - Shift & Manager Name.
+   - Cash Balance (Saldo de Caixa) formatted in BRL.
+   - **Critical Notes:** Render this specific string field inside a highly visible, styled warning box (e.g., amber background, prominent border) with an alert/triangle icon.
+3. **Closing Shift Area (POST):** Below the status panel, build a visually distinct section titled "Encerrar Meu Turno" (Close My Shift).
+   - Provide a text input simulating a voice command interface.
+   - Placeholder strictly as: "Ex: Katlyn, fechando o turno. Gaveta com R$ 300, mas a chapa 2 está em curto."
+   - Include a prominent submit button with a Mic/Send icon.
+4. **Interaction Flow:**
+   - On submit, show an elegant inline loading state on the button.
+   - Execute a POST request to `http://localhost:5000/api/handover/record` with the payload: `{ "command": "[user input]" }`.
+   - Upon success, display a smooth confirmation toast or inline success message, clear the input, and automatically re-fetch or update the top panel data to reflect the newly closed shift.
+
+**STRICT CONSTRAINTS & GUARDRAILS:**
+- **Crucial Infrastructure:** Configure `next.config.js` immediately to include `allowedDevOrigins` reading from `process.env.REPLIT_DEV_DOMAIN` (including `*.replit.dev` and `*.spock.replit.dev`) to prevent Next.js 16 cross-origin blocks.
+- **Crucial:** Add `"use client"` at the very top of the main component file.
+- **DO NOT** alter the backend. **DO NOT** add a database. **DO NOT** add new routes.
+- **DO NOT** build complex employee schedules, calendars, or multi-page navigation. Keep it strictly to this one essential handover view.
+- Wrap all `fetch` calls in try/catch blocks. If the local backend (port 5000) is unreachable, gracefully fallback to the following mocked data: Manager "Carlos", Cash Balance "R$ 1.250,00", and Critical Note "Aviso: A chapa 2 está desarmando o disjuntor.". This ensures the warning UI and layout can be fully evaluated.
